@@ -1,0 +1,637 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Najihah Julaihi | Favourite Movies</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+body {
+    margin: 0;
+    background-color: #D8C8E8;
+    color: #514956;
+    font-size: 17px;
+}
+
+/* HEADER */
+header {
+    background-color: #E9E2EE;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: #684F7C;
+    font-size: 38px;
+    margin: 0;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #80678F;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #E9E2EE;
+    text-decoration: underline;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    background-color: #F8F5FA;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #BBA9CC;
+    line-height: 1.8;
+}
+
+h2 {
+    color: #80678F;
+    border-bottom: 2px solid #D8C8E8;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #684F7C;
+}
+
+/* MOVIE GRID */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* MOVIE CARDS */
+.movie-card {
+    background-color: #E9E2EE;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px #BBA9CC;
+}
+
+/* CLICKABLE POSTERS */
+.movie-poster {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie-poster:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.click-text {
+    text-align: center;
+    font-size: 14px;
+    color: #80678F;
+    padding-top: 8px;
+}
+
+/* MOVIE DETAILS */
+.movie-info {
+    padding: 18px;
+}
+
+.movie-info h3 {
+    font-size: 21px;
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+.movie-info p {
+    color: #514956;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* GENRE */
+.genre {
+    display: inline-block;
+    background-color: #80678F;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* IMAGE POPUP */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(35, 20, 45, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border: 5px solid white;
+    border-radius: 12px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* QUIZ SECTION */
+.quiz-section {
+    background-color: #E9E2EE;
+    padding: 25px;
+    margin-top: 40px;
+    border-radius: 15px;
+}
+
+.quiz-section h2 {
+    text-align: center;
+}
+
+.question {
+    background-color: #F8F5FA;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.question p {
+    font-weight: bold;
+    color: #684F7C;
+}
+
+.question label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.question label:hover {
+    background-color: #E9E2EE;
+    border-radius: 8px;
+}
+
+.quiz-button {
+    background-color: #80678F;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 25px;
+}
+
+.quiz-button:hover {
+    background-color: #684F7C;
+}
+
+#result {
+    display: none;
+    background-color: #D8C8E8;
+    color: #684F7C;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #E9E2EE;
+    color: #684F7C;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 15px;
+    }
+
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-poster {
+        height: 380px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>My Favourite Movies</h1>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="music.html">Favourite Music</a>
+    <a href="movies.html">Favourite Movies</a>
+    <a href="contact.html">Contact Me</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h2>Movies I Love</h2>
+
+    <p>
+        Watching movies is one of my favourite ways to spend
+        my free time. I enjoy different types of movies,
+        especially romantic comedy, action and mystery.
+        Here are three of my favourite movies!
+    </p>
+
+    <!-- MOVIE COLLECTION -->
+    <div class="movie-grid">
+
+        <!-- MOVIE 1 -->
+        <div class="movie-card">
+
+            <img src="movieone.jpeg"
+            alt="How to Lose a Guy in 10 Days Poster"
+            class="movie-poster"
+            onclick="openImage(this.src)">
+
+            <p class="click-text">Click poster to enlarge</p>
+
+            <div class="movie-info">
+
+                <h3>How to Lose a Guy in 10 Days</h3>
+
+                <span class="genre">Romantic Comedy</span>
+
+                <p>
+                    A hilarious romantic comedy about two people
+                    who secretly have different goals in their
+                    relationship. I love this movie because it is
+                    funny, sweet and entertaining.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- MOVIE 2 -->
+        <div class="movie-card">
+
+            <img src="movietwo.jpeg"
+            alt="Mr. and Mrs. Smith Poster"
+            class="movie-poster"
+            onclick="openImage(this.src)">
+
+            <p class="click-text">Click poster to enlarge</p>
+
+            <div class="movie-info">
+
+                <h3>Mr. & Mrs. Smith</h3>
+
+                <span class="genre">Action / Comedy</span>
+
+                <p>
+                    A married couple discover that they are both
+                    secret assassins working for different
+                    organizations. I enjoy the exciting action
+                    scenes, comedy and chemistry between them.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- MOVIE 3 -->
+        <div class="movie-card">
+
+            <img src="moviethree.jpeg"
+            alt="Murder Mystery Poster"
+            class="movie-poster"
+            onclick="openImage(this.src)">
+
+            <p class="click-text">Click poster to enlarge</p>
+
+            <div class="movie-info">
+
+                <h3>Murder Mystery</h3>
+
+                <span class="genre">Comedy / Mystery</span>
+
+                <p>
+                    A married couple become involved in a murder
+                    investigation during their vacation in Europe.
+                    I enjoy the funny moments, unexpected twists
+                    and interesting storyline.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MOVIE QUIZ -->
+    <div class="quiz-section">
+
+        <h2>🎬 Movie Lover Challenge!</h2>
+
+        <p style="text-align:center;">
+            Think you know my favourite movies?
+            Take this little quiz and test your knowledge!
+        </p>
+
+        <form id="movieQuiz">
+
+            <!-- QUESTION 1 -->
+            <div class="question">
+
+                <p>1. Which movie is a romantic comedy?</p>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    Murder Mystery
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    How to Lose a Guy in 10 Days
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Mr. & Mrs. Smith
+                </label>
+
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question">
+
+                <p>2. Which movie features a married couple who are both secret assassins?</p>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    How to Lose a Guy in 10 Days
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Murder Mystery
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    Mr. & Mrs. Smith
+                </label>
+
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question">
+
+                <p>3. Which movie involves a murder investigation in Europe?</p>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    Murder Mystery
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    Mr. & Mrs. Smith
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    How to Lose a Guy in 10 Days
+                </label>
+
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question">
+
+                <p>4. What is one of my favourite movie genres?</p>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Horror
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Romantic Comedy
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    Documentary
+                </label>
+
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question">
+
+                <p>5. How many favourite movies are featured on this page?</p>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    Two
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    Five
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    Three
+                </label>
+
+            </div>
+
+            <!-- QUIZ BUTTONS -->
+            <div style="text-align:center;">
+
+                <button type="button"
+                class="quiz-button"
+                onclick="checkQuiz()">
+                    Submit My Answers
+                </button>
+
+                <button type="reset"
+                class="quiz-button"
+                onclick="resetQuiz()">
+                    Try Again
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- QUIZ RESULT -->
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="imageBox" onclick="closeImage()">
+
+    <span class="close">&times;</span>
+
+    <img id="largeImage"
+    src=""
+    alt="Enlarged movie poster"
+    onclick="event.stopPropagation()">
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Najihah Julaihi | My Personal Website</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// OPEN BIGGER MOVIE POSTER
+function openImage(imageSrc) {
+    document.getElementById("imageBox").style.display = "flex";
+    document.getElementById("largeImage").src = imageSrc;
+}
+
+// CLOSE MOVIE POSTER
+function closeImage() {
+    document.getElementById("imageBox").style.display = "none";
+}
+
+// MOVIE QUIZ
+function checkQuiz() {
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
+
+    let score = 0;
+    let total = 5;
+
+    for (let question in answers) {
+
+        let selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    let message = "";
+
+    if (score === 5) {
+        message = "Perfect score! You're officially my movie bestie! ♡";
+    }
+    else if (score >= 3) {
+        message = "Good job! You really know your movies! 💜";
+    }
+    else {
+        message = "Oops! Maybe you need another movie marathon! 🎬";
+    }
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "Your Score: " + score + " / " + total +
+        "<br><br>" + message;
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// RESET QUIZ RESULT
+function resetQuiz() {
+    document.getElementById("result").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

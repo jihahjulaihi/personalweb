@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Najihah Julaihi | Contact Me</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+body {
+    margin: 0;
+    background-color: #D8C8E8;
+    color: #514956;
+    font-size: 17px;
+}
+
+/* HEADER */
+header {
+    background-color: #E9E2EE;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: #684F7C;
+    font-size: 38px;
+    margin: 0;
+}
+
+header p {
+    color: #80678F;
+    font-size: 18px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #80678F;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #E9E2EE;
+    text-decoration: underline;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    background-color: #F8F5FA;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #BBA9CC;
+    line-height: 1.8;
+    text-align: center;
+}
+
+h2 {
+    color: #80678F;
+    border-bottom: 2px solid #D8C8E8;
+    padding-bottom: 8px;
+}
+
+/* CONTACT CARDS */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.contact-card {
+    background-color: #E9E2EE;
+    padding: 25px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px #BBA9CC;
+}
+
+/* LOGO IMAGES */
+.contact-icon {
+    margin-bottom: 15px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.contact-card:hover .contact-icon img {
+    transform: scale(1.12);
+}
+
+.contact-card h3 {
+    color: #80678F;
+    font-size: 25px;
+}
+
+.contact-card p {
+    font-size: 17px;
+}
+
+.contact-card a {
+    color: #684F7C;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    color: #A58BB8;
+}
+
+/* PHONE ICON */
+.phone-icon {
+    font-size: 55px;
+}
+
+/* MESSAGE */
+.message {
+    background-color: #E9E2EE;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.message p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #E9E2EE;
+    color: #684F7C;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 768px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 15px;
+    }
+
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <h1>Contact Me</h1>
+
+</header>
+
+<!-- NAVIGATION BAR -->
+<nav>
+
+    <a href="index.html">Home</a>
+
+    <a href="about.html">About Me</a>
+
+    <a href="music.html">Favourite Music</a>
+
+    <a href="movies.html">Favourite Movies</a>
+
+    <a href="contact.html">Contact Me</a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h2>Get In Touch With Me!</h2>
+
+    <p>
+        Thank you for visiting my personal website!
+        Feel free to contact me through any of the platforms below.
+        I would love to hear from you and connect with you!
+    </p>
+
+    <!-- CONTACT CARDS -->
+    <div class="contact-container">
+
+        <!-- GMAIL -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                <img src="gmail.jpeg" alt="Gmail Logo">
+            </div>
+
+            <h3>Email</h3>
+
+            <p>Feel free to send me an email.</p>
+
+            <a href="mailto:jihahjulaih@gmail.com">
+                jihahjulaih@gmail.com
+            </a>
+
+        </div>
+
+        <!-- INSTAGRAM -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                <img src="ig.jpeg" alt="Instagram Logo">
+            </div>
+
+            <h3>Instagram</h3>
+
+            <p>Follow me on Instagram!</p>
+
+            <a href="https://www.instagram.com/jihahhj/"
+               target="_blank"
+               rel="noopener noreferrer">
+                @jihahhj
+            </a>
+
+        </div>
+
+        <!-- TIKTOK -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                <img src="tt.jpeg" alt="TikTok Logo">
+            </div>
+
+            <h3>TikTok</h3>
+
+            <p>You can reach me through my TikTok account!</p>
+
+            <a href="https://www.tiktok.com/@kyeaj?_r=1&_t=ZS-9C3nZsshPL4"
+               target="_blank"
+               rel="noopener noreferrer">
+                @kyeaj
+            </a>
+
+        </div>
+
+        <!-- PHONE NUMBER -->
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                <div class="phone-icon">📞</div>
+            </div>
+
+            <h3>Phone Number</h3>
+
+            <p>You can reach me through my phone.</p>
+
+            <a href="tel:+60197118015">
+                +60 19-711 8015
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ADDITIONAL MESSAGE -->
+    <div class="message">
+
+        <h2>Thank You For Visiting!</h2>
+
+        <p>
+            I appreciate you taking the time to explore my personal website.
+            Don't hesitate to say hello. I hope to stay connected
+            and create more meaningful connections with others!
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 Najihah Julaihi | My Personal Website</p>
+
+</footer>
+
+</body>
+</html>
